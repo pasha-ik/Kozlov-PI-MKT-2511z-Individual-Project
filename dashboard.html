@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Quality Dashboard</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Times New Roman", Times, serif;
+      background: #f6f7f9;
+      color: #1f2329;
+    }
+    body { margin: 0; padding: 32px; }
+    header { margin-bottom: 24px; }
+    h1 { margin: 0 0 8px; font-size: 30px; }
+    p { color: #596170; }
+    .cards { display: grid; grid-template-columns: repeat(4, minmax(180px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .card, .panel { background: #fff; border: 1px solid #e1e5ea; border-radius: 8px; padding: 20px; }
+    .card span { color: #596170; display: block; margin-bottom: 8px; }
+    .card strong { font-size: 30px; }
+    .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
+    button { border: 1px solid #c8d0da; background: #fff; border-radius: 6px; padding: 10px 12px; margin: 0 8px 8px 0; cursor: pointer; }
+    button.active { background: #365f91; color: #fff; border-color: #365f91; }
+    .bar { height: 22px; background: #365f91; border-radius: 4px; min-width: 2px; }
+    .row { display: grid; grid-template-columns: 190px 1fr 80px; align-items: center; gap: 12px; margin: 13px 0; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { display: flex; justify-content: space-between; border-bottom: 1px solid #edf0f3; padding: 11px 0; }
+    code { background: #eef1f4; padding: 2px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Дашборд качества системы автоматического аннотирования документов</h1>
+    <p>Интерактивная сводка по экспериментальному прогону. Источник данных: <code>reports/individual_project/data/analysis_summary.json</code>.</p>
+  </header>
+  <section class="cards">
+    <div class="card"><span>Строгая точность</span><strong>52.9%</strong></div>
+    <div class="card"><span>Частичная точность</span><strong>84.0%</strong></div>
+    <div class="card"><span>Средняя задержка</span><strong>10.9 с</strong></div>
+    <div class="card"><span>P95 задержки</span><strong>37.3 с</strong></div>
+  </section>
+  <main class="grid">
+    <section class="panel">
+      <h2>Latency по типу запроса</h2>
+      <div id="filters"><button class="active" data-filter="all">Все</button><button data-filter="consultation">Консультация</button>
+<button data-filter="document_generation">Генерация документов</button>
+<button data-filter="refusal">Отказ вне домена</button>
+<button data-filter="status_or_file">Статус/повторная выдача</button></div>
+      <div id="latency"></div>
+    </section>
+    <section class="panel">
+      <h2>Распределение ошибок</h2>
+      <ul><li><span>Нет ошибки</span><strong>529</strong></li>
+<li><span>Извлечение полей</span><strong>369</strong></li>
+<li><span>Тип документа</span><strong>286</strong></li>
+<li><span>Финальное действие</span><strong>114</strong></li>
+<li><span>Класс запроса</span><strong>88</strong></li>
+<li><span>Режим ответа</span><strong>51</strong></li>
+<li><span>Решение об уточнении</span><strong>50</strong></li></ul>
+    </section>
+  </main>
+  <script>
+    const metrics = {"consultation": {"count": 71, "mean": 1563.3640563380281, "median": 7.092, "p95": 7407.742}, "document_generation": {"count": 796, "mean": 12050.29419723618, "median": 6703.017, "p95": 37834.415}, "refusal": {"count": 76, "mean": 6.966065789473684, "median": 6.5975, "p95": 9.737}, "status_or_file": {"count": 57, "mean": 20506.229, "median": 15261.491, "p95": 53056.628}};
+    const labels = {"document_generation": "Генерация документов", "refusal": "Отказ вне домена", "consultation": "Консультация", "status_or_file": "Статус/повторная выдача", "unknown": "Неизвестно"};
+    const root = document.getElementById('latency');
+    const buttons = document.querySelectorAll('button[data-filter]');
+    function render(filter) {
+      const entries = Object.entries(metrics).filter(([key]) => filter === 'all' || key === filter);
+      const max = Math.max(...entries.map(([, value]) => value.p95));
+      root.innerHTML = entries.map(([key, value]) => `
+        <div class="row">
+          <span>${labels[key] || key}</span>
+          <div class="bar" style="width:${Math.max(2, value.p95 / max * 100)}%"></div>
+          <strong>${(value.p95 / 1000).toFixed(1)}s</strong>
+        </div>
+      `).join('');
+    }
+    buttons.forEach(button => button.addEventListener('click', () => {
+      buttons.forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      render(button.dataset.filter);
+    }));
+    render('all');
+  </script>
+</body>
+</html>

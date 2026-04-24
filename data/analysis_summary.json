@@ -1,0 +1,110 @@
+{
+  "turn_count": 1000,
+  "success_count": 529,
+  "failed_count": 471,
+  "accuracy_strict": 0.529,
+  "accuracy_partial": 0.8403333333333334,
+  "latency_mean_ms": 10872.417503,
+  "latency_p95_ms": 37349.011,
+  "binomial_test": {
+    "h0": "accuracy <= 0.5",
+    "h1": "accuracy > 0.5",
+    "n": 1000,
+    "successes": 529,
+    "p0": 0.5,
+    "p_value": 0.035706961763905594
+  },
+  "request_type_counts": {
+    "document_generation": 796,
+    "status_or_file": 57,
+    "consultation": 71,
+    "refusal": 76
+  },
+  "document_type_counts": {
+    "business-trip": 355,
+    "exit-pass": 210,
+    "unpaid-leave-day": 139,
+    "vacation-request": 149,
+    "none": 147
+  },
+  "error_counts": {
+    "ошибка_извлечения_полей": 369,
+    "нет_ошибки": 529,
+    "ошибка_типа_документа": 286,
+    "ошибка_верхнеуровневой_классификации": 88,
+    "ошибка_финального_действия": 114,
+    "ошибка_режима_ответа": 51,
+    "ошибка_решения_об_уточнении": 50
+  },
+  "primary_error_counts": {
+    "ошибка_извлечения_полей": 129,
+    "нет_ошибки": 529,
+    "ошибка_типа_документа": 211,
+    "ошибка_верхнеуровневой_классификации": 88,
+    "ошибка_финального_действия": 43
+  },
+  "query_length_chars": {
+    "mean": 58.589,
+    "median": 54.0,
+    "min": 6,
+    "max": 155
+  },
+  "steps_count": {
+    "mean": 10.917,
+    "min": 5,
+    "max": 15
+  },
+  "latency_by_request_type": {
+    "consultation": {
+      "count": 71,
+      "mean": 1563.3640563380281,
+      "median": 7.092,
+      "p95": 7407.742
+    },
+    "document_generation": {
+      "count": 796,
+      "mean": 12050.29419723618,
+      "median": 6703.017,
+      "p95": 37834.415
+    },
+    "refusal": {
+      "count": 76,
+      "mean": 6.966065789473684,
+      "median": 6.5975,
+      "p95": 9.737
+    },
+    "status_or_file": {
+      "count": 57,
+      "mean": 20506.229,
+      "median": 15261.491,
+      "p95": 53056.628
+    }
+  },
+  "accuracy_by_document_type": {
+    "business-trip": {
+      "count": 355,
+      "accuracy_strict": 0.38873239436619716
+    },
+    "exit-pass": {
+      "count": 210,
+      "accuracy_strict": 0.6333333333333333
+    },
+    "none": {
+      "count": 147,
+      "accuracy_strict": 0.6190476190476191
+    },
+    "unpaid-leave-day": {
+      "count": 139,
+      "accuracy_strict": 0.43884892086330934
+    },
+    "vacation-request": {
+      "count": 149,
+      "accuracy_strict": 0.7114093959731543
+    }
+  },
+  "correlation": {
+    "latency_ms__steps_count": 0.6097642668566569,
+    "latency_ms__success_strict": 0.21478245334306553,
+    "steps_count__success_strict": 0.2950804395760958
+  }
+}
